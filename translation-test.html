@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Test</title>
+</head>
+<body>
+    <h1>Translation Test</h1>
+    <select id="language-selector" onchange="changeLanguage(this.value)">
+        <option value="en" selected>English</option>
+        <option value="ar">العربية</option>
+        <option value="ku">کوردی</option>
+    </select>
+    
+    <p>Testing the view_details translation:</p>
+    <p id="test-view-details">View Details</p>
+    
+    <script>
+        // Simple test of the translation system
+        const translations = {
+            en: {
+                view_details: "View Details"
+            },
+            ar: {
+                view_details: "عرض التفاصيل"
+            },
+            ku: {
+                view_details: "بینینی ئاڤاهیا"
+            }
+        };
+        
+        function changeLanguage(lang) {
+            document.getElementById('test-view-details').textContent = translations[lang].view_details;
+        }
+        
+        // Test all languages
+        console.log('English:', translations.en.view_details);
+        console.log('Arabic:', translations.ar.view_details);
+        console.log('Kurdish:', translations.ku.view_details);
+    </script>
+</body>
+</html>

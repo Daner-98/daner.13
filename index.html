@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakho Real Estate - Premium Property Listings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> Zakho Real Estate</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" data-lang="home"><i class="fas fa-home"></i> <span data-lang-text="home">Home</span></a></li>
+                    <li id="properties-nav" style="display: none;"><a href="#properties" data-lang="properties"><i class="fas fa-home"></i> <span data-lang-text="properties">Properties</span></a></li>
+                    <li><a href="#view" data-lang="view"><i class="fas fa-images"></i> <span data-lang-text="view">View</span></a></li>
+                    <li><a href="#contact" data-lang="contact"><i class="fas fa-envelope"></i> <span data-lang-text="contact">Contact</span></a></li>
+                    <li><a href="#" id="register-link" class="btn-register" data-lang="admin_register"><i class="fas fa-user-plus"></i> <span data-lang-text="admin_register">Registration</span></a></li>
+                    <li><a href="#" id="login-link" class="btn-login" data-lang="ceo_login"><i class="fas fa-user-lock"></i> <span data-lang-text="ceo_login">CEO Login</span></a></li>
+                    <li class="language-switcher">
+                        <select id="language-selector" onchange="changeLanguage(this.value)">
+                            <option value="en" selected>English</option>
+                            <option value="ar">العربية</option>
+                            <option value="ku">کوردی</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 data-lang-text="hero_title">Real Estate Zakho</h2>
+            <p data-lang-text="hero_subtitle">We provide you with everything related to real estate. </p>
+            <a href="#properties" class="btn-primary" data-lang-text="view_properties">View Properties</a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <h2 data-lang-text="find_property">Find Your Perfect Property</h2>
+            <div class="search-box">
+                <input type="text" id="search-input" data-lang-text="search_placeholder" placeholder="Search by property name or location...">
+                <select id="property-type-filter">
+                    <option value="">All Property Types</option>
+                    <option value="house">House</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="land">Land</option>
+                </select>
+                <select id="location-filter" style="display: none;">
+                    <option value="">All Locations</option>
+                </select>
+                <!-- Price Range Filter -->
+                <select id="price-filter">
+                    <option value="" data-lang-text="any_price">Any Price</option>
+                    <option value="0-10000" data-lang-text="price_up_to_10k">Up to $10,000</option>
+                    <option value="10000-20000" data-lang-text="price_10k_to_20k">$10,000 - $20,000</option>
+                    <option value="20000-50000" data-lang-text="price_20k_to_50k">$20,000 - $50,000</option>
+                    <option value="50000-100000" data-lang-text="price_50k_to_100k">$50,000 - $100,000</option>
+                    <option value="100000-200000" data-lang-text="price_100k_to_200k">$100,000 - $200,000</option>
+                    <option value="200000-500000" data-lang-text="price_200k_to_500k">$200,000 - $500,000</option>
+                    <option value="500000+" data-lang-text="price_500k_plus">$5000,000+</option>
+                </select>
+                <!-- Area Range Filter -->
+                <select id="area-filter">
+                    <option value="" data-lang-text="any_area">Any Area</option>
+                    <option value="100" data-lang-text="area_up_to_100">Up to 100 m²</option>
+                    <option value="100-150" data-lang-text="area_100_to_150">100 - 150 m²</option>
+                    <option value="200-300" data-lang-text="area_200_to_300">200 - 300 m²</option>
+                    <option value="300-400" data-lang-text="area_300_to_400">300 - 400 m²</option>
+                    <option value="400-2000" data-lang-text="area_400_to_2000">400 - 2,000 m²</option>
+                    <option value="2000+" data-lang-text="area_2000_plus">2,000 m²+</option>
+                </select>
+                <button id="search-btn" class="btn-primary"><i class="fas fa-search"></i> <span data-lang-text="search_button">Search</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="properties" class="properties-section" style="display: none;">
+        <div class="container">
+            <h2 data-lang-text="featured_properties">Featured Properties</h2>
+            <div class="properties-grid" id="properties-container">
+                <!-- Properties will be loaded here dynamically -->
+                <p class="no-properties" data-lang-text="no_properties">No properties available. Please add properties through the CEO dashboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- View Section -->
+    <section id="view" class="view-section">
+        <div class="container">
+            <h2 data-lang-text="property_gallery">Property Gallery & Details</h2>
+            <div class="properties-grid" id="view-container">
+                <!-- Property cards will be loaded here dynamically -->
+                <p class="no-properties" data-lang-text="no_properties">No properties available. Please add properties through the CEO dashboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 data-lang-text="contact_us">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-lang-text="get_in_touch">Get In Touch</h3>
+                    <p data-lang-text="contact_description">Have questions about our properties or services? Reach out to our team for personalized assistance.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4 data-lang-text="our_location">Our Location</h4>
+                                <p data-lang-text="location_address">Zakho near Garden, Kurdistan Region, Iraq</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4 data-lang-text="phone_number">Phone Number</h4>
+                                <p><a href="tel:+9647501466346" style="color: #555; text-decoration: none;" data-lang-text="phone_number_text">+9647501466346</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-instagram"></i>
+                            <div>
+                                <h4 data-lang-text="instagram">Instagram</h4>
+                                <p><a href="https://www.instagram.com/maktab_zakho/" target="_blank" data-lang-text="instagram_link">@maktab_zakho</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-tiktok"></i>
+                            <div>
+                                <h4 data-lang-text="tiktok">TikTok</h4>
+                                <p><a href="https://www.tiktok.com/@zakho.real.estate?_t=ZS-8zvcNkuWneD&_r=1" target="_blank" data-lang-text="tiktok_link">@zakho.real.estate</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-user-tie"></i>
+                            <div>
+                                <h4 data-lang-text="ceo_contact">CEO Contact</h4>
+                                <p data-lang-text="ceo_name">CEO: [DANER BURHAN ]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <h3 data-lang-text="our_location_map">Our Location</h3>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6227.670373241446!2d42.68244931531535!3d37.14894597989425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x400ac59b1e5c1855%3A0x4c8b5c7a8d8b6f7c!2sZakho%20City%20Center%2C%20Zakho%2C%20Iraq!5e0!3m2!1sen!2s!4v1701234567890!5m2!1sen!2s" 
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Detail Modal -->
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="property-detail-content">
+                <!-- Property details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-login">&times;</span>
+            <div class="login-form">
+                <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username" data-lang-text="username_label">Username</label>
+                        <input type="text" id="username" required placeholder="Enter username" data-lang-text="username_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="password" data-lang-text="password_label">Password</label>
+                        <input type="password" id="password" required placeholder="Enter password" data-lang-text="password_placeholder">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-lang-text="login_button">Login</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-register">&times;</span>
+            <div class="register-form">
+                <h2><i class="fas fa-user-plus"></i> Registration</h2>
+                <p data-lang-text="submit_registration_request_desc">Submit a registration request to become an admin. The CEO will review and approve your request.</p>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-fullname" data-lang-text="fullname_label">Full Name</label>
+                        <input type="text" id="reg-fullname" required placeholder="Enter your full name" data-lang-text="fullname_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email" data-lang-text="email_label">Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="Enter your email" data-lang-text="email_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-username" data-lang-text="username_label">Username</label>
+                        <input type="text" id="reg-username" required placeholder="Choose a username" data-lang-text="reg_username_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password" data-lang-text="password_label">Password</label>
+                        <input type="password" id="reg-password" required placeholder="Choose a password" data-lang-text="reg_password_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm-password" data-lang-text="confirm_password_label">Confirm Password</label>
+                        <input type="password" id="reg-confirm-password" required placeholder="Confirm your password" data-lang-text="confirm_password_placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-role" data-lang-text="role_label">Admin Role</label>
+                        <select id="reg-role" required>
+                            <option value="" data-lang-text="select_admin_role">Select admin role</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> <span data-lang-text="register_button">Submit Registration Request</span></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CEO Dashboard Modal -->
+    <div id="dashboard-modal" class="modal">
+        <div class="modal-content dashboard">
+            <span class="close-dashboard">&times;</span>
+            <div class="dashboard-header-top">
+                <h2><i class="fas fa-tachometer-alt"></i> <span data-lang-text="ceo_dashboard">CEO Dashboard</span></h2>
+                <div class="dashboard-notifications">
+                    <div class="daily-visits-notification" id="daily-visits-notification">
+                        <i class="fas fa-chart-line"></i>
+                        <span data-lang-text="today_visits">Today's Visits: <strong id="daily-visits-count">0</strong></span>
+                    </div>
+                    <button id="logout-btn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> <span data-lang-text="logout">Logout</span></button>
+                </div>
+            </div>
+            <p data-lang-text="welcome_ceo_dashboard">Welcome back, Daner! Your comprehensive real estate management hub awaits. Streamline your portfolio, track transactions, and drive success with cutting-edge tools designed for modern property professionals.</p>
+            
+            <!-- Dashboard Navigation -->
+            <div class="dashboard-nav">
+                <button class="nav-btn active" data-tab="properties"><i class="fas fa-home"></i> <span data-lang-text="properties">Properties</span></button>
+                <button class="nav-btn" data-tab="transactions"><i class="fas fa-exchange-alt"></i> <span data-lang-text="transactions">Transactions</span></button>
+                <button class="nav-btn" data-tab="contacts"><i class="fas fa-address-book"></i> <span data-lang-text="office_work">Office Work</span></button>
+                <button class="nav-btn" data-tab="finances"><i class="fas fa-chart-line"></i> <span data-lang-text="finances_daily">Finances Daily</span></button>
+                <button class="nav-btn" data-tab="registrations"><i class="fas fa-user-check"></i> <span data-lang-text="registration_requests">Registration Requests</span></button>
+            </div>
+            
+            <!-- Properties Tab -->
+            <div class="tab-content" id="properties-tab">
+                <div class="dashboard-header">
+                    <h3><i class="fas fa-home"></i> <span data-lang-text="manage_properties">Manage Properties</span></h3>
+                    <button id="add-property-btn" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_new_property">Add New Property</span></button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="property-search" placeholder="Search properties by name or location..." data-lang-text="search_properties">
+                    <button id="property-search-btn"><i class="fas fa-search"></i> <span data-lang-text="search_button">Search</span></button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="properties-table">
+                        <thead>
+                            <tr>
+                                <th data-lang-text="name">Name</th>
+                                <th data-lang-text="location">Location</th>
+                                <th data-lang-text="price">Price</th>
+                                <th data-lang-text="type">Type</th>
+                                <th data-lang-text="land_area">Land m²</th>
+                                <th data-lang-text="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="properties-table-body">
+                            <!-- Properties will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Transactions Tab -->
+            <div class="tab-content" id="transactions-tab">
+                <div class="dashboard-header">
+                    <h3><i class="fas fa-exchange-alt"></i> <span data-lang-text="property_transactions">Property Transactions</span></h3>
+                    <button id="add-transaction-btn" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_transaction">Add Transaction</span></button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="transaction-search" placeholder="Search transactions..." data-lang-text="search_transactions">
+                    <button id="transaction-search-btn"><i class="fas fa-search"></i> <span data-lang-text="search_button">Search</span></button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-lang-text="buyer_name">Buyer Name</th>
+                                <th data-lang-text="seller_name">Seller Name</th>
+                                <th data-lang-text="buyer_phone">Buyer Phone</th>
+                                <th data-lang-text="seller_phone">Seller Phone</th>
+                                <th data-lang-text="price">Price</th>
+                                <th data-lang-text="date">Date</th>
+                                <th data-lang-text="property">Property</th>
+                                <th data-lang-text="property_number">Property Number</th>
+                                <th data-lang-text="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-table-body">
+                            <!-- Transactions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Contacts Tab -->
+            <div class="tab-content" id="contacts-tab">
+                <div class="dashboard-header">
+                    <h3><i class="fas fa-address-book"></i> <span data-lang-text="mr_contacts">Mr Contacts</span></h3>
+                    <button id="add-contact-btn" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_contact">Add Contact</span></button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="contact-search" placeholder="Search contacts..." data-lang-text="search_contacts">
+                    <button id="contact-search-btn"><i class="fas fa-search"></i> <span data-lang-text="search_button">Search</span></button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-lang-text="mr_name">Mr Name</th>
+                                <th data-lang-text="property_value">Property Value</th>
+                                <th data-lang-text="information">Information</th>
+                                <th data-lang-text="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contacts-table-body">
+                            <!-- Contacts will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Finances Tab -->
+            <div class="tab-content" id="finances-tab">
+                <div class="dashboard-header">
+                    <h3><i class="fas fa-chart-line"></i> <span data-lang-text="financial_records">Financial Records</span></h3>
+                    <button id="add-finance-btn" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_record">Add Record</span></button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="finance-search" placeholder="Search financial records..." data-lang-text="search_finances">
+                    <button id="finance-search-btn"><i class="fas fa-search"></i> <span data-lang-text="search_button">Search</span></button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-lang-text="mr_name">Mr Name</th>
+                                <th data-lang-text="amount">Amount</th>
+                                <th data-lang-text="date">Date</th>
+                                <th data-lang-text="property">Property</th>
+                                <th data-lang-text="record_type">Type</th>
+                                <th data-lang-text="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="finances-table-body">
+                            <!-- Finances will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Registration Requests Tab -->
+            <div class="tab-content" id="registrations-tab">
+                <div class="dashboard-header">
+                    <h3><i class="fas fa-user-check"></i> <span data-lang-text="registration_requests">Registration Requests</span></h3>
+                    <div class="pending-count">
+                        <span id="pending-requests-count">0</span> <span data-lang-text="pending_requests">pending requests</span>
+                    </div>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="registration-search" placeholder="Search registration requests...">
+                    <button id="registration-search-btn"><i class="fas fa-search"></i> Search</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-lang-text="full_name">Full Name</th>
+                                <th data-lang-text="email_address">Email</th>
+                                <th data-lang-text="username_label">Username</th>
+                                <th data-lang-text="admin_role">Role</th>
+                                <th data-lang-text="date">Request Date</th>
+                                <th data-lang-text="status">Status</th>
+                                <th data-lang-text="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrations-table-body">
+                            <!-- Registration requests will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Property Modal -->
+    <div id="add-property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-add-property">&times;</span>
+            <h2><i class="fas fa-home"></i> <span data-lang-text="add_property_title">Add New Property Listing</span></h2>
+            <form id="add-property-form">
+                <div class="form-group">
+                    <label for="property-name" data-lang-text="property_name">Property Name *</label>
+                    <input type="text" id="property-name" required placeholder="e.g., Luxury Villa" data-lang-text="luxury_villa">
+                </div>
+                <div class="form-group">
+                    <label for="property-phone" data-lang-text="contact_phone_number">Contact Phone Number *</label>
+                    <input type="text" id="property-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="property-place" data-lang-text="location_label">Location *</label>
+                    <input type="text" id="property-place" required placeholder="e.g., Zakho Downtown" data-lang-text="zakho_downtown">
+                </div>
+                <div class="form-group">
+                    <label for="property-price" data-lang-text="property_price">Price ($) *</label>
+                    <input type="number" id="property-price" required placeholder="e.g., 150000">
+                </div>
+                <div class="form-group">
+                    <label for="property-type" data-lang-text="property_type_label">Property Type *</label>
+                    <select id="property-type" required>
+                        <option value="" data-lang-text="select_property_type">Select property type</option>
+                        <option value="house" data-lang-text="house">House</option>
+                        <option value="land" data-lang-text="land">Land</option>
+                        <option value="apartment" data-lang-text="apartment">Apartment</option>
+                    </select>
+                </div>
+                <div id="house-fields">
+                    <div class="form-group">
+                        <label for="property-bedrooms" data-lang-text="bedrooms">Bedrooms</label>
+                        <input type="number" id="property-bedrooms" placeholder="e.g., 4">
+                    </div>
+                    <div class="form-group">
+                        <label for="property-bathrooms" data-lang-text="bathrooms">Bathrooms</label>
+                        <input type="number" id="property-bathrooms" placeholder="e.g., 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="property-floor" data-lang-text="floor">Floor</label>
+                        <input type="number" id="property-floor" placeholder="e.g., 2">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="property-land-area" data-lang-text="land_area_sqm">Land Area (m²) *</label>
+                    <input type="number" id="property-land-area" placeholder="e.g., 1200" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-description" data-lang-text="description_label">Description *</label>
+                    <textarea id="property-description" rows="4" required placeholder="Detailed description of the property" data-lang-text="detailed_description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="property-photos" data-lang-text="photos_label">Photos</label>
+                    <input type="file" id="property-photos" accept="image/*" multiple>
+                    <small data-lang-text="select_photos">Select photos from your device (multiple files allowed)</small>
+                </div>
+                <div class="form-group">
+                    <label for="property-videos" data-lang-text="videos_label">Videos</label>
+                    <input type="file" id="property-videos" accept="video/*" multiple>
+                    <small data-lang-text="select_videos">Select videos from your device (multiple files allowed)</small>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_property">Add Property</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="add-transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-add-transaction">&times;</span>
+            <h2><i class="fas fa-exchange-alt"></i> <span data-lang-text="add_transaction_title">Add New Transaction</span></h2>
+            <form id="add-transaction-form">
+                <div class="form-group">
+                    <label for="buyer-name" data-lang-text="buyer_name">Buyer Name *</label>
+                    <input type="text" id="buyer-name" required placeholder="e.g., Ahmad Azad" data-lang-text="ahmad_azad">
+                </div>
+                <div class="form-group">
+                    <label for="seller-name" data-lang-text="seller_name">Seller Name *</label>
+                    <input type="text" id="seller-name" required placeholder="e.g., Tarq Zebari" data-lang-text="tarq_zebari">
+                </div>
+                <div class="form-group">
+                    <label for="buyer-phone" data-lang-text="buyer_phone">Buyer Phone Number *</label>
+                    <input type="text" id="buyer-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="seller-phone" data-lang-text="seller_phone_label">Seller Phone Number *</label>
+                    <input type="text" id="seller-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="transaction-price" data-lang-text="amount_label">Price ($) *</label>
+                    <input type="number" id="transaction-price" required placeholder="e.g., 1500000">
+                </div>
+                <div class="form-group">
+                    <label for="transaction-date" data-lang-text="transaction_date">Date *</label>
+                    <input type="date" id="transaction-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-name-transaction" data-lang-text="property_name_label">Property Name *</label>
+                    <input type="text" id="property-name-transaction" required placeholder="e.g., Luxury Beach Villa" data-lang-text="luxury_beach_villa">
+                </div>
+                <div class="form-group">
+                    <label for="property-number-place" data-lang-text="property_number_label">Property Number</label>
+                    <input type="text" id="property-number-place" placeholder="e.g., 12345">
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_transaction_button">Add Transaction</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="add-contact-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-add-contact">&times;</span>
+            <h2><i class="fas fa-address-book"></i> <span data-lang-text="add_contact_title">Add New Contact</span></h2>
+            <form id="add-contact-form">
+                <div class="form-group">
+                    <label for="contact-name" data-lang-text="client_name">Client Name *</label>
+                    <input type="text" id="contact-name" required placeholder="e.g., Ali Barwari" data-lang-text="ali_barwari">
+                </div>
+                <div class="form-group">
+                    <label for="contact-price" data-lang-text="property_value">Property Value ($) *</label>
+                    <input type="number" id="contact-price" required placeholder="e.g., 1500000">
+                </div>
+                <div class="form-group">
+                    <label for="contact-bank" data-lang-text="person_location">Person or Location</label>
+                    <input type="text" id="contact-bank" placeholder="e.g., Ahmad Bedare" data-lang-text="ahmad_bedare">
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_contact_button">Add Contact</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Finance Modal -->
+    <div id="add-finance-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-add-finance">&times;</span>
+            <h2><i class="fas fa-chart-line"></i> <span data-lang-text="add_finance_title">Add Financial Record</span></h2>
+            <form id="add-finance-form">
+                <div class="form-group">
+                    <label for="finance-name" data-lang-text="client_name_finance">Client Name *</label>
+                    <input type="text" id="finance-name" required placeholder="e.g., Tarq Zebari" data-lang-text="tarq_zebari">
+                </div>
+                <div class="form-group">
+                    <label for="finance-price" data-lang-text="amount_label">Amount ($) *</label>
+                    <input type="number" id="finance-price" required placeholder="e.g., 50000">
+                </div>
+                <div class="form-group">
+                    <label for="finance-date" data-lang-text="transaction_date">Date *</label>
+                    <input type="date" id="finance-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="property-name-finance" data-lang-text="property_name_finance">Property Name *</label>
+                    <input type="text" id="property-name-finance" required placeholder="e.g., Luxury Beach Villa" data-lang-text="luxury_beach_villa">
+                </div>
+                <div class="form-group">
+                    <label for="finance-type" data-lang-text="record_type_label">Record Type *</label>
+                    <select id="finance-type" required>
+                        <option value="" data-lang-text="select_record_type">Select record type</option>
+                        <option value="deposit" data-lang-text="deposit">Deposit</option>
+                        <option value="withdrawal" data-lang-text="withdrawal">Withdrawal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> <span data-lang-text="add_record_button">Add Record</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Property Modal -->
+    <div id="edit-property-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit-property">&times;</span>
+            <h2><i class="fas fa-home"></i> <span data-lang-text="edit_property_title">Edit Property Listing</span></h2>
+            <form id="edit-property-form">
+                <input type="hidden" id="edit-property-id">
+                <div class="form-group">
+                    <label for="edit-property-name" data-lang-text="property_name">Property Name *</label>
+                    <input type="text" id="edit-property-name" required placeholder="e.g., Luxury Villa" data-lang-text="luxury_villa">
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-phone" data-lang-text="contact_phone_number">Contact Phone Number *</label>
+                    <input type="text" id="edit-property-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-place" data-lang-text="location_label">Location *</label>
+                    <input type="text" id="edit-property-place" required placeholder="e.g., Zakho Downtown" data-lang-text="zakho_downtown">
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-price" data-lang-text="property_price">Price ($) *</label>
+                    <input type="number" id="edit-property-price" required placeholder="e.g., 150000">
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-type" data-lang-text="property_type_label">Property Type *</label>
+                    <select id="edit-property-type" required>
+                        <option value="" data-lang-text="select_property_type">Select property type</option>
+                        <option value="house" data-lang-text="house">House</option>
+                        <option value="land" data-lang-text="land">Land</option>
+                        <option value="apartment" data-lang-text="apartment">Apartment</option>
+                    </select>
+                </div>
+                <div id="edit-house-fields">
+                    <div class="form-group">
+                        <label for="edit-property-bedrooms" data-lang-text="bedrooms">Bedrooms</label>
+                        <input type="number" id="edit-property-bedrooms" placeholder="e.g., 4">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-property-bathrooms" data-lang-text="bathrooms">Bathrooms</label>
+                        <input type="number" id="edit-property-bathrooms" placeholder="e.g., 3">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-property-floor" data-lang-text="floor">Floor</label>
+                        <input type="number" id="edit-property-floor" placeholder="e.g., 2">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-land-area" data-lang-text="land_area_sqm">Land Area (m²) *</label>
+                    <input type="number" id="edit-property-land-area" placeholder="e.g., 1200" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-description" data-lang-text="description_label">Description *</label>
+                    <textarea id="edit-property-description" rows="4" required placeholder="Detailed description of the property" data-lang-text="detailed_description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-photos" data-lang-text="update_photos">Update Photos</label>
+                    <input type="file" id="edit-property-photos" accept="image/*" multiple>
+                    <small data-lang-text="select_photos">Select new photos to replace existing ones (multiple files allowed)</small>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-videos" data-lang-text="update_videos">Update Videos</label>
+                    <input type="file" id="edit-property-videos" accept="video/*" multiple>
+                    <small data-lang-text="select_videos">Select new videos to replace existing ones (multiple files allowed)</small>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span data-lang-text="save_changes">Save Changes</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Transaction Modal -->
+    <div id="edit-transaction-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit-transaction">&times;</span>
+            <h2><i class="fas fa-exchange-alt"></i> <span data-lang-text="edit_transaction">Edit Transaction</span></h2>
+            <form id="edit-transaction-form">
+                <input type="hidden" id="edit-transaction-id">
+                <div class="form-group">
+                    <label for="edit-buyer-name" data-lang-text="buyer_name">Buyer Name *</label>
+                    <input type="text" id="edit-buyer-name" required placeholder="e.g., Ahmad Azad" data-lang-text="ahmad_azad">
+                </div>
+                <div class="form-group">
+                    <label for="edit-seller-name" data-lang-text="seller_name">Seller Name *</label>
+                    <input type="text" id="edit-seller-name" required placeholder="e.g., Tarq Zebari" data-lang-text="tarq_zebari">
+                </div>
+                <div class="form-group">
+                    <label for="edit-buyer-phone" data-lang-text="buyer_phone">Buyer Phone Number *</label>
+                    <input type="text" id="edit-buyer-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="edit-seller-phone" data-lang-text="seller_phone_label">Seller Phone Number *</label>
+                    <input type="text" id="edit-seller-phone" required placeholder="e.g., +9647504502020">
+                </div>
+                <div class="form-group">
+                    <label for="edit-transaction-price" data-lang-text="amount_label">Price ($) *</label>
+                    <input type="number" id="edit-transaction-price" required placeholder="e.g., 1500000">
+                </div>
+                <div class="form-group">
+                    <label for="edit-transaction-date" data-lang-text="transaction_date">Date *</label>
+                    <input type="date" id="edit-transaction-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-name-transaction" data-lang-text="property_name_label">Property Name *</label>
+                    <input type="text" id="edit-property-name-transaction" required placeholder="e.g., Luxury Beach Villa" data-lang-text="luxury_beach_villa">
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-number-place" data-lang-text="property_number_label">Property Number</label>
+                    <input type="text" id="edit-property-number-place" placeholder="e.g., 12345">
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span data-lang-text="save_changes">Save Changes</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Contact Modal -->
+    <div id="edit-contact-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit-contact">&times;</span>
+            <h2><i class="fas fa-address-book"></i> <span data-lang-text="edit_contact">Edit Contact</span></h2>
+            <form id="edit-contact-form">
+                <input type="hidden" id="edit-contact-id">
+                <div class="form-group">
+                    <label for="edit-contact-name" data-lang-text="client_name">Client Name *</label>
+                    <input type="text" id="edit-contact-name" required placeholder="e.g., Ali Barwari" data-lang-text="ali_barwari">
+                </div>
+                <div class="form-group">
+                    <label for="edit-contact-price" data-lang-text="property_value">Property Value ($) *</label>
+                    <input type="number" id="edit-contact-price" required placeholder="e.g., 1500000">
+                </div>
+                <div class="form-group">
+                    <label for="edit-contact-bank" data-lang-text="person_location">Person or Location</label>
+                    <input type="text" id="edit-contact-bank" placeholder="e.g., Ahmad Bedare" data-lang-text="ahmad_bedare">
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span data-lang-text="save_changes">Save Changes</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Finance Modal -->
+    <div id="edit-finance-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-edit-finance">&times;</span>
+            <h2><i class="fas fa-chart-line"></i> <span data-lang-text="edit_financial_record">Edit Financial Record</span></h2>
+            <form id="edit-finance-form">
+                <input type="hidden" id="edit-finance-id">
+                <div class="form-group">
+                    <label for="edit-finance-name" data-lang-text="client_name_finance">Client Name *</label>
+                    <input type="text" id="edit-finance-name" required placeholder="e.g., Tarq Zebari" data-lang-text="tarq_zebari">
+                </div>
+                <div class="form-group">
+                    <label for="edit-finance-price" data-lang-text="amount_label">Amount ($) *</label>
+                    <input type="number" id="edit-finance-price" required placeholder="e.g., 50000">
+                </div>
+                <div class="form-group">
+                    <label for="edit-finance-date" data-lang-text="transaction_date">Date *</label>
+                    <input type="date" id="edit-finance-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-property-name-finance" data-lang-text="property_name_finance">Property Name *</label>
+                    <input type="text" id="edit-property-name-finance" required placeholder="e.g., Luxury Beach Villa" data-lang-text="luxury_beach_villa">
+                </div>
+                <div class="form-group">
+                    <label for="edit-finance-type" data-lang-text="record_type_label">Record Type *</label>
+                    <select id="edit-finance-type" required>
+                        <option value="" data-lang-text="select_record_type">Select record type</option>
+                        <option value="deposit" data-lang-text="deposit">Deposit</option>
+                        <option value="withdrawal" data-lang-text="withdrawal">Withdrawal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span data-lang-text="save_changes">Save Changes</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
